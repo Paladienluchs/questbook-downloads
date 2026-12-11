@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101510">
+  <meta name="description" content="Questbook für Minecraft Java 26.2: Advancements verfolgen, Fortschritt im HUD sehen und Guides direkt im Spiel öffnen.">
+  <title>Questbook — Advancements als Quests</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Questbook Startseite">
+      <span class="brand-mark" aria-hidden="true">Q</span>
+      <span>QUESTBOOK</span>
+    </a>
+    <nav aria-label="Hauptnavigation">
+      <a href="#features">Funktionen</a>
+      <a href="#install">Installation</a>
+      <a class="nav-download" href="questbook-1.0.0.jar" download>Herunterladen <span aria-hidden="true">↓</span></a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot"></span> FABRIC · MINECRAFT JAVA 26.2</p>
+        <h1>Deine Advancements.<br><span>Deine nächsten Ziele.</span></h1>
+        <p class="lead">Mach aus Minecrafts Advancements persönliche Quests. Verfolge deinen Fortschritt direkt im Spiel und behalte deine Ziele im Blick.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="questbook-1.0.0.jar" download>
+            <span class="download-icon" aria-hidden="true">↓</span>
+            <span><strong>Questbook herunterladen</strong><small>JAR · Version 1.0.0</small></span>
+          </a>
+          <a class="button button-secondary" href="#install">So installierst du es <span aria-hidden="true">↘</span></a>
+        </div>
+        <p class="requirements">Benötigt Fabric Loader und Fabric API für 26.2.</p>
+      </div>
+
+      <div class="quest-preview" aria-label="Vorschau des Quest-HUDs">
+        <div class="preview-top"><span class="pixel-book" aria-hidden="true">Q</span><span>QUESTBOOK</span><span class="preview-count">HUD-VORSCHAU</span></div>
+        <div class="quest-row">
+          <span class="item-icon diamond" aria-hidden="true">◆</span>
+          <span class="quest-text"><strong>Diamanten!</strong><small>Finde einen Diamanten</small><span class="progress-line"><i style="width: 0"></i></span></span>
+          <span class="progress-label">0 / 1</span>
+        </div>
+        <div class="quest-row">
+          <span class="item-icon pickaxe" aria-hidden="true">⌁</span>
+          <span class="quest-text"><strong>Abenteuerzeit</strong><small>Entdecke neue Biome</small><span class="progress-line muted"><i></i></span></span>
+          <span class="progress-label">3 / 42</span>
+        </div>
+        <div class="preview-hint"><span class="keycap">B</span> Questbook öffnen <span class="hint-divider">·</span> <span class="keycap">H</span> HUD ausblenden</div>
+      </div>
+    </section>
+
+    <section class="feature-strip" id="features">
+      <div class="wrap feature-grid">
+        <article class="feature">
+          <span class="feature-number">01</span>
+          <h2>Advancements verfolgen</h2>
+          <p>Wähle Ziele in der Advancement-Ansicht aus. Suche nach Namen und wechsle zwischen Kategorien.</p>
+        </article>
+        <article class="feature">
+          <span class="feature-number">02</span>
+          <h2>Fortschritt im HUD</h2>
+          <p>Deine aktiven Quests bleiben beim Spielen sichtbar. Position, Größe und Anzeige passt du im Spiel an.</p>
+        </article>
+        <article class="feature">
+          <span class="feature-number">03</span>
+          <h2>Details im Questbook</h2>
+          <p>Sieh Kriterien, Status und optionale Guide-Informationen direkt bei der passenden Quest.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="controls wrap">
+      <div>
+        <p class="eyebrow">SCHNELL IM SPIEL</p>
+        <h2>Deine Tasten, dein Überblick.</h2>
+      </div>
+      <div class="control-list">
+        <div><span class="keycap">L</span><span>Advancements &amp; Questtracking</span></div>
+        <div><span class="keycap">B</span><span>Questbook öffnen</span></div>
+        <div><span class="keycap">H</span><span>Quest-HUD ein- oder ausblenden</span></div>
+        <div><span class="keycap">K</span><span>Questliste einklappen</span></div>
+      </div>
+      <p class="control-note">Alle Tasten lassen sich unter <strong>Optionen → Steuerung</strong> ändern.</p>
+    </section>
+
+    <section class="install-section" id="install">
+      <div class="wrap install-layout">
+        <div class="install-intro">
+          <p class="eyebrow">IN WENIGEN SCHRITTEN</p>
+          <h2>So installierst du Questbook.</h2>
+          <p>Questbook läuft auf deinem Minecraft-Client. Der Server braucht keine Mod-Installation.</p>
+          <a class="text-link" href="questbook-source.zip" download>Quellcode herunterladen <span aria-hidden="true">↗</span></a>
+        </div>
+        <ol class="steps">
+          <li><span class="step-index">1</span><div><strong>Fabric für 26.2 installieren</strong><p>Starte Minecraft einmal mit dem Fabric-Profil.</p></div></li>
+          <li><span class="step-index">2</span><div><strong>Fabric API hinzufügen</strong><p>Lege die passende Fabric API JAR ebenfalls in den <code>mods</code>-Ordner.</p></div></li>
+          <li><span class="step-index">3</span><div><strong>Questbook herunterladen</strong><p>Nutze den Download oben und kopiere die JAR in <code>.minecraft/mods</code>.</p></div></li>
+          <li><span class="step-index">4</span><div><strong>Mit Fabric starten</strong><p>Öffne im Spiel mit <kbd>L</kbd> die Advancement-Ansicht.</p></div></li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">Q</span><span>QUESTBOOK</span></a>
+    <p>Ein Client-Mod für Minecraft Java 26.2 · Fabric</p>
+    <a href="questbook-1.0.0.jar" download>Version 1.0.0 <span aria-hidden="true">↓</span></a>
+  </footer>
+</body>
+</html>
+
