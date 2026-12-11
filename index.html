@@ -17,7 +17,7 @@
     <nav aria-label="Hauptnavigation">
       <a href="#features">Funktionen</a>
       <a href="#install">Installation</a>
-      <a class="nav-download" href="questbook-1.0.0.jar" download>Herunterladen <span aria-hidden="true">↓</span></a>
+      <a class="nav-download" href="https://github.com/Paladienluchs/questbook-downloads/releases/latest/download/questbook-1.0.0.jar">Herunterladen <span aria-hidden="true">↓</span></a>
     </nav>
   </header>
 
@@ -28,13 +28,17 @@
         <h1>Deine Advancements.<br><span>Deine nächsten Ziele.</span></h1>
         <p class="lead">Mach aus Minecrafts Advancements persönliche Quests. Verfolge deinen Fortschritt direkt im Spiel und behalte deine Ziele im Blick.</p>
         <div class="hero-actions">
-          <a class="button button-primary" href="questbook-1.0.0.jar" download>
+          <a class="button button-primary" href="https://github.com/Paladienluchs/questbook-downloads/releases/latest/download/questbook-1.0.0.jar">
             <span class="download-icon" aria-hidden="true">↓</span>
             <span><strong>Questbook herunterladen</strong><small>JAR · Version 1.0.0</small></span>
           </a>
           <a class="button button-secondary" href="#install">So installierst du es <span aria-hidden="true">↘</span></a>
         </div>
         <p class="requirements">Benötigt Fabric Loader und Fabric API für 26.2.</p>
+        <div class="download-stat" aria-live="polite">
+          <span class="download-stat-icon" aria-hidden="true">↓</span>
+          <span><strong><span id="download-count">–</span> Mod-Downloads</strong><small id="download-updated">Downloadzahl wird geladen …</small></span>
+        </div>
       </div>
 
       <div class="quest-preview" aria-label="Vorschau des Quest-HUDs">
@@ -93,7 +97,7 @@
           <p class="eyebrow">IN WENIGEN SCHRITTEN</p>
           <h2>So installierst du Questbook.</h2>
           <p>Questbook läuft auf deinem Minecraft-Client. Der Server braucht keine Mod-Installation.</p>
-          <a class="text-link" href="questbook-source.zip" download>Quellcode herunterladen <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="https://github.com/Paladienluchs/questbook-downloads/releases/latest/download/questbook-source.zip">Quellcode herunterladen <span aria-hidden="true">↗</span></a>
         </div>
         <ol class="steps">
           <li><span class="step-index">1</span><div><strong>Fabric für 26.2 installieren</strong><p>Starte Minecraft einmal mit dem Fabric-Profil.</p></div></li>
@@ -108,8 +112,29 @@
   <footer class="footer wrap">
     <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">Q</span><span>QUESTBOOK</span></a>
     <p>Ein Client-Mod für Minecraft Java 26.2 · Fabric</p>
-    <a href="questbook-1.0.0.jar" download>Version 1.0.0 <span aria-hidden="true">↓</span></a>
+    <a href="https://github.com/Paladienluchs/questbook-downloads/releases/latest/download/questbook-1.0.0.jar">Version 1.0.0 <span aria-hidden="true">↓</span></a>
   </footer>
+  <script>
+    const downloadCount = document.getElementById("download-count");
+    const downloadUpdated = document.getElementById("download-updated");
+    const releaseApi = "https://api.github.com/repos/Paladienluchs/questbook-downloads/releases/tags/v1.0.0";
+    async function refreshDownloadCount() {
+      try {
+        const response = await fetch(releaseApi, { headers: { Accept: "application/vnd.github+json" }, cache: "no-store" });
+        if (!response.ok) throw new Error("Downloadzahl nicht verfügbar");
+        const release = await response.json();
+        const jar = release.assets.find(asset => asset.name === "questbook-1.0.0.jar");
+        if (!jar) throw new Error("JAR nicht gefunden");
+        downloadCount.textContent = jar.download_count.toLocaleString("de-AT");
+        downloadUpdated.textContent = "Zuletzt aktualisiert: " + new Date().toLocaleTimeString("de-AT", { hour: "2-digit", minute: "2-digit" });
+      } catch {
+        downloadUpdated.textContent = "Downloadzahl gerade nicht verfügbar";
+      }
+    }
+    refreshDownloadCount();
+    window.setInterval(refreshDownloadCount, 60 * 60 * 1000);
+  </script>
 </body>
 </html>
+
 

@@ -167,3 +167,9 @@ code { padding: 2px 5px; background: #202a21; color: #d8e6d1; font: 11px monospa
   .footer p { order: 3; width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .button-primary:hover { transform: none; } }
+
+.download-stat { display: inline-flex; align-items: center; gap: 10px; margin-top: 20px; padding: 9px 12px; border-left: 2px solid var(--green); background: #171e18; color: var(--text); }
+.download-stat-icon { color: var(--green); font: 900 20px/1 monospace; }
+.download-stat strong, .download-stat small { display: block; }
+.download-stat strong { font: 800 12px monospace; }
+.download-stat small { margin-top: 2px; color: var(--muted); font-size: 10px; }
