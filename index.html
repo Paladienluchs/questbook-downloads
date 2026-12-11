@@ -131,8 +131,16 @@
         downloadUpdated.textContent = "Downloadzahl gerade nicht verfügbar";
       }
     }
+    document.querySelectorAll('a[href*="/releases/latest/download/questbook-1.0.0.jar"]').forEach(link => {
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.addEventListener("click", () => window.setTimeout(refreshDownloadCount, 5000));
+    });
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) refreshDownloadCount();
+    });
     refreshDownloadCount();
-    window.setInterval(refreshDownloadCount, 60 * 60 * 1000);
+    window.setInterval(refreshDownloadCount, 2 * 60 * 1000);
   </script>
 </body>
 </html>
